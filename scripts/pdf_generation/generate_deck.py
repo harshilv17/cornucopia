@@ -644,6 +644,7 @@ def parse_args():
     parser.add_argument("--output-dir", help="Override the configured output directory")
     parser.add_argument("--dry-run", action="store_true", help="Report the build matrix and asset problems, then exit")
     parser.add_argument("--skip-existing", action="store_true", help="Skip cards whose PDFs are already on disk")
+    parser.add_argument("--strict", action="store_true", help="Exit with status 1 if the build logged any warning")
     parser.add_argument(
         "--base-dir",
         help="Base directory for relative paths (defaults to repository root)",
@@ -848,6 +849,9 @@ def main():
         )
     )
     log.info("Manifest: {0}".format(manifest_path))
+    if args.strict and log.warnings:
+        log.info("Failing: --strict and {0} warning(s) logged.".format(len(log.warnings)))
+        return 1
     return 0
 
 

@@ -201,6 +201,8 @@ cd scripts/pdf_generation
 python3 generate_deck.py --dry-run
 ```
 
+CI runs `generate_deck.py --dry-run --strict` from the repository root on every pull request, so missing artwork, an unknown edition or language, or any other warning fails the build before a release does.
+
 If you have run the tool before, consider emptying `output/` first. Files from an earlier run stay where they are, so a later merge can pick up cards you no longer intended to include, which is confusing to debug. Deleting the folder is always safe — everything in it is regenerated.
 
 Expected:
@@ -582,6 +584,7 @@ Some card PDFs are missing. `output/merge_gaps.json` lists which; rerun the gene
 --config PATH         use a different config file
 --dry-run             report and exit
 --skip-existing       skip cards already exported
+--strict              exit 1 if any warning was logged
 
 # merge_pdfs.py — run in system Python
 --edition NAME        edition to merge (repeatable)

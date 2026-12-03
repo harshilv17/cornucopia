@@ -1818,6 +1818,29 @@ class TestGenerateDeckMain(unittest.TestCase):
             ):
                 self.assertEqual(generate_deck.main(), 0)
 
+            # Strict dry run fails on the missing artwork and card back
+            with mock.patch(
+                "sys.argv",
+                [
+                    "generate_deck.py",
+                    "--config",
+                    cfg_path,
+                    "--base-dir",
+                    tmp,
+                    "--output-dir",
+                    out,
+                    "--edition",
+                    "demo",
+                    "--language",
+                    "en",
+                    "--size",
+                    "bridge",
+                    "--dry-run",
+                    "--strict",
+                ],
+            ):
+                self.assertEqual(generate_deck.main(), 1)
+
             # Real build
             with mock.patch(
                 "sys.argv",

@@ -35,6 +35,8 @@ jobs:
         run: pipenv run python -m unittest discover -s "tests/scripts" -p "*_utest.py"
       - name: Run integration
         run: pipenv run python -m unittest discover -s "tests/scripts" -p "*_itest.py"
+      - name: Check PDF generator targets (dry run, no Scribus)
+        run: pipenv run python scripts/pdf_generation/generate_deck.py --dry-run --strict
       # Test coverage reports
       - name: Check test coverage - run tests
         run: pipenv run coverage run -m unittest discover -s "tests/scripts" -p "*_*test.py"
